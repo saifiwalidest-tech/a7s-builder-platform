@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="vercel" data-mode="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A7s Builder Studio — منصة بناء التطبيقات</title>
+  <meta name="description" content="منصة تفاعلية لبناء مواصفات تطبيقات AI وقوالبها اعتماداً على A7s Builder v1.4.3 — 10 ثيمات DESIGN.md خالية من البنفسجي، وحدات جاهزة، وتوليد برومبت وملف بداية فوري." />
+  <meta property="og:title" content="A7s Builder Studio — منصة بناء التطبيقات" />
+  <meta property="og:description" content="حوّل فكرة واحدة إلى مواصفات تطبيق متكامل، ثيم DESIGN.md، برومبت وكيل برمجة، وملف بداية HTML جاهز للتحميل." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="A7s Builder Studio">
+        <span class="brand-mark" aria-hidden="true">A7</span>
+        <span class="brand-text">
+          <strong>A7s Builder Studio</strong>
+          <small data-i18n="brandSub">منصة بناء التطبيقات · v1.4.3</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#studio" data-i18n="navStudio">استوديو البناء</a>
+        <a href="#themes" data-i18n="navThemes">الثيمات (10)</a>
+        <a href="#architecture" data-i18n="navArch">البنية والاستضافة</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="langToggle" class="btn btn-ghost btn-sm" type="button" aria-label="Switch language">EN</button>
+        <button id="modeToggle" class="btn btn-ghost btn-sm" type="button" aria-label="Toggle light/dark mode">🌙</button>
+        <a class="btn btn-primary btn-sm" href="./start.md" target="_blank" rel="noopener" data-i18n="openStartMd">دليل start.md</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="pill" data-i18n="heroBadge">مبني على A7s Builder v1.4.3 · رخصة MIT</div>
+          <h1 data-i18n="heroTitle">حوّل فكرة واحدة إلى تطبيق AI متكامل وجاهز للإطلاق</h1>
+          <p class="lead" data-i18n="heroLead">
+            اختر نوع التطبيق، طبّق أحد الثيمات العشرة المعتمدة من <code>DESIGN.md</code> بدون لون بنفسجي، حدّد الوحدات ومزودي الذكاء والدفع، ثم انسخ برومبت الوكيل أو حمّل قالب البداية فوراً.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#studio" data-i18n="ctaStart">ابدأ بناء تطبيقك</a>
+            <a class="btn btn-outline" href="./start.md" target="_blank" rel="noopener" data-i18n="ctaGuide">تصفّح START.md</a>
+          </div>
+          <dl class="hero-stats">
+            <div>
+              <dt>10</dt>
+              <dd data-i18n="statThemes">ثيمات DESIGN.md</dd>
+            </div>
+            <div>
+              <dt>8</dt>
+              <dd data-i18n="statModules">وحدات جاهزة</dd>
+            </div>
+            <div>
+              <dt>$0</dt>
+              <dd data-i18n="statCost">معاينة محلية فورية</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="hero-preview" aria-label="Live theme preview card">
+          <div class="preview-window">
+            <div class="preview-chrome">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              <span class="preview-url" id="heroPreviewUrl">myapp.a7s.build</span>
+              <span class="badge-mini" id="heroThemeBadge">Vercel</span>
+            </div>
+            <div class="preview-body">
+              <div class="preview-tag" id="heroAppKind">استوديو وسائط AI</div>
+              <h2 id="heroAppName">استوديو الملصقات والفيديو</h2>
+              <p id="heroAppDesc">أنشئ ملصقاً إعلانياً وفيديو مدته 15 ثانية بتعليق صوتي وترجمة من وصف منتج واحد.</p>
+              <div class="preview-modules" id="heroModuleChips"></div>
+              <div class="preview-actions">
+                <span class="mock-btn mock-btn-primary" data-i18n="mockLaunch">تشغيل المعاينة</span>
+                <span class="mock-btn mock-btn-outline" id="heroRadiusInfo">radius: 8px</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="studio" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="studioTitle">استوديو بناء التطبيقات</h2>
+          <p data-i18n="studioSub">كل خيار هنا يحدّث المعاينة المباشرة، برومبت الوكيل، ملف المواصفات، وقالب HTML القابل للتحميل في الوقت نفسه.</p>
+        </div>
+
+        <div class="studio-layout">
+          <!-- Controls column -->
+          <div class="panel controls-panel">
+            <div class="field-group">
+              <label class="field-label" data-i18n="labelBlueprint">1. اختر نموذج التطبيق</label>
+              <div class="blueprint-grid" id="blueprintGrid"></div>
+            </div>
+
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label" for="appName" data-i18n="labelName">اسم التطبيق</label>
+                <input id="appName" class="input" type="text" maxlength="60" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="appSlug" data-i18n="labelSlug">اسم المستودع (Slug)</label>
+                <input id="appSlug" class="input ltr-input" type="text" maxlength="40" pattern="[a-z0-9-]+" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="appDesc" data-i18n="labelDesc">وصف الفكرة (سطر أو سطران)</label>
+              <textarea id="appDesc" class="input textarea" rows="3" maxlength="320"></textarea>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" data-i18n="labelModules">2. الوحدات المطلوبة (A7s Modules)</label>
+              <div class="module-grid" id="moduleGrid"></div>
+            </div>
+
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label" for="aiProvider" data-i18n="labelAi">مزوّد الذكاء الاصطناعي</label>
+                <select id="aiProvider" class="input">
+                  <option value="BF16.ai (deepseek-v4.1-flash-uncensored)">BF16.ai (نص + تفكير)</option>
+                  <option value="OpenRouter">OpenRouter (متعدد النماذج)</option>
+                  <option value="EvoLink (Image/Video/TTS)">EvoLink (صور / فيديو / صوت)</option>
+                  <option value="None (Static only)">بدون AI (موقع ثابت فقط)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="payProvider" data-i18n="labelPay">بوابة الدفع</label>
+                <select id="payProvider" class="input">
+                  <option value="Waffo Pancake">Waffo Pancake (فردي · مناسب لـ AIGC)</option>
+                  <option value="Dodo Payments">Dodo Payments (شركات · +40 وسيلة)</option>
+                  <option value="Stripe">Stripe (عالمي قياسي)</option>
+                  <option value="None (Free app)">بدون دفع (تطبيق مجاني)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="deployTarget" data-i18n="labelDeploy">هدف الاستضافة</label>
+              <select id="deployTarget" class="input">
+                <option value="cloudflare">Cloudflare Workers + D1 (كامل Full-Stack)</option>
+                <option value="github-pages">GitHub Pages (واجهة ثابتة Static)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Outputs column -->
+          <div class="panel output-panel">
+            <div class="tabs" role="tablist" aria-label="Output format">
+              <button class="tab active" type="button" role="tab" data-tab="prompt" aria-selected="true" data-i18n="tabPrompt">برومبت الوكيل</button>
+              <button class="tab" type="button" role="tab" data-tab="spec" aria-selected="false" data-i18n="tabSpec">app-spec.json</button>
+              <button class="tab" type="button" role="tab" data-tab="cli" aria-selected="false" data-i18n="tabCli">أوامر التشغيل</button>
+              <button class="tab" type="button" role="tab" data-tab="preview" aria-selected="false" data-i18n="tabPreview">معاينة الصفحة</button>
+            </div>
+
+            <div class="tab-content" id="tab-prompt">
+              <p class="helper" data-i18n="promptHelper">انسخ هذا السطر وضعه في Claude Code أو Codex أو Antigravity أو Orca:</p>
+              <pre class="code-box" id="promptOutput"></pre>
+              <div class="output-actions">
+                <button id="copyPrompt" class="btn btn-primary btn-sm" type="button" data-i18n="btnCopyPrompt">نسخ البرومبت</button>
+                <button id="downloadBlueprint" class="btn btn-outline btn-sm" type="button" data-i18n="btnDownloadMd">تحميل BLUEPRINT.md</button>
+                <button id="downloadStarter" class="btn btn-outline btn-sm" type="button" data-i18n="btnDownloadHtml">تحميل قالب HTML جاهز</button>
+              </div>
+            </div>
+
+            <div class="tab-content hidden" id="tab-spec">
+              <p class="helper" data-i18n="specHelper">ملف مواصفات JSON منظم لتهيئة المشروع تلقائياً:</p>
+              <pre class="code-box ltr-code" id="specOutput"></pre>
+              <div class="output-actions">
+                <button id="copySpec" class="btn btn-primary btn-sm" type="button" data-i18n="btnCopySpec">نسخ JSON</button>
+                <button id="downloadSpec" class="btn btn-outline btn-sm" type="button" data-i18n="btnDownloadJson">تحميل app-spec.json</button>
+              </div>
+            </div>
+
+            <div class="tab-content hidden" id="tab-cli">
+              <p class="helper" data-i18n="cliHelper">شغّل هذه الأوامر بعد فك ضغط A7s Builder v1.4.3:</p>
+              <pre class="code-box ltr-code" id="cliOutput"></pre>
+              <div class="output-actions">
+                <button id="copyCli" class="btn btn-primary btn-sm" type="button" data-i18n="btnCopyCli">نسخ الأوامر</button>
+              </div>
+            </div>
+
+            <div class="tab-content hidden" id="tab-preview">
+              <p class="helper" data-i18n="previewHelper">معاينة حية لملف HTML الذي يمكنك تحميله مباشرة واستضافته على GitHub Pages:</p>
+              <iframe id="livePreviewFrame" class="preview-iframe" title="Generated app preview" sandbox="allow-same-origin"></iframe>
+            </div>
+
+            <div class="toast" id="toast" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="themes" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="themesTitle">10 ثيمات DESIGN.md خالية من البنفسجي</h2>
+          <p data-i18n="themesSub">اضغط على أي ثيم لتتغيّر ألوان المنصة، الحواف، والخطوط فوراً — مطابقة للثيمات المعتمدة داخل A7s Builder v1.4.3.</p>
+        </div>
+        <div class="themes-grid" id="themesGrid"></div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="archTitle">الفرق بين GitHub Pages و Cloudflare Workers</h2>
+          <p data-i18n="archSub">مقارنة واضحة لتعرف ما يعمل مباشرة كموقع ثابت وما يحتاج خلفية Cloudflare.</p>
+        </div>
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th data-i18n="colFeature">الميزة</th>
+                <th>GitHub Pages (Static)</th>
+                <th>Cloudflare Workers + D1</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="rowStudio">منصة بناء التطبيقات وتوليد المواصفات</td>
+                <td><span class="status yes">✓</span> <span data-i18n="yesInstant">جاهز ومجاني فوراً</span></td>
+                <td><span class="status yes">✓</span> <span data-i18n="yesSupported">مدعوم</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="rowThemes">تبديل ثيمات DESIGN.md ومعاينتها</td>
+                <td><span class="status yes">✓</span> <span data-i18n="yesBrowser">في المتصفح مباشرة</span></td>
+                <td><span class="status yes">✓</span> <span data-i18n="yesSsr">SSR بدون وميض (zero-FOUC)</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="rowStart">استضافة ملف start.md لوكلاء البرمجة</td>
+                <td><span class="status yes">✓</span> <a href="./start.md" target="_blank" rel="noopener">./start.md</a></td>
+                <td><span class="status yes">✓</span> /start.md</td>
+              </tr>
+              <tr>
+                <td data-i18n="rowDb">قاعدة بيانات D1 ومصادقة المستخدمين</td>
+                <td><span class="status no">—</span> <span data-i18n="noStatic">غير متوفر (ثابت فقط)</span></td>
+                <td><span class="status yes">✓</span> <span data-i18n="yesIncluded">مدمج في template/</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="rowPay">المدفوعات (Stripe / Dodo / Waffo) و Webhooks</td>
+                <td><span class="status no">—</span> <span data-i18n="noServer">يحتاج خادماً</span></td>
+                <td><span class="status yes">✓</span> <span data-i18n="yesCommerce">وحدة modules/commerce</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="rowSandbox">تشغيل الكود والحاويات (Sandbox / Media)</td>
+                <td><span class="status no">—</span> <span data-i18n="noServer">يحتاج خادماً</span></td>
+                <td><span class="status yes">✓</span> <span data-i18n="yesSandbox">وحدة modules/sandbox</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>A7s Builder Studio</strong> — <span data-i18n="footerNote">مبني على المصدر المفتوح A7s Builder v1.4.3 (رخصة MIT).</span>
+      </p>
+      <div class="footer-links">
+        <a href="./start.md" target="_blank" rel="noopener">start.md</a>
+        <a href="https://github.com/A7s-AI/a7s-builder" target="_blank" rel="noopener" data-i18n="upstream">المستودع الأصلي</a>
+        <a href="https://github.com/saifiwalidest-tech/a7s-builder-platform" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
